@@ -1,14 +1,14 @@
+lucide.createIcons()
+
 const tabella = document.getElementById('tabella')
 const theme_switch = document.getElementById("theme_switch")
+const progress = document.getElementById("progress")
 const html = document.documentElement
 const bk_btn = document.querySelector('[action="back"]')
 const reset_btn = document.querySelector('[action="reset"]')
 const hints_btn = document.querySelector('[action="hints"]')
 
 const dims=10
-
-lucide.createIcons()
-
 
 let history=[]
 let active = {
@@ -28,6 +28,7 @@ function crea_griglia(dimensions){
             }
         tabella.appendChild(line)
     }
+    document.getElementById('top-bar').style.width=`${tabella.offsetWidth}px`
     return document.querySelectorAll('td')
 }
 
@@ -37,6 +38,7 @@ function use_cell(index){
     history.push(index)
     active.row=Number(cell.getAttribute('row'))
     active.column=Number(cell.getAttribute('column'))
+    progress.textContent=Number(progress.textContent)+1
 } 
 
 const tds = crea_griglia(dims)

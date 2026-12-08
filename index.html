@@ -5,10 +5,15 @@
         <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
     </head>
     <body>
-        <img id="theme_switch" class="pseudo_button" src="../static/moon.svg">
-        <i data-lucide="undo" class="pseudo_button" action="back"></i>
-        <img data-lucide="rotate-ccw" action="reset" class="pseudo_button"></img>
-        <!-- <button action="hints">Show hints</button> -->
+        <div id="top-bar">
+            <div>
+                <img id="theme_switch" class="pseudo_button" src="../static/moon.svg">
+                <i data-lucide="undo-2" class="pseudo_button" action="back"></i>
+                <img data-lucide="rotate-ccw" action="reset" class="pseudo_button"></img>
+            </div>
+            <!-- <button action="hints">Show hints</button> -->
+            <p><span>Progress:  </span><span id="progress">0</span><span>%</span></p>
+        </div>
         <table id="tabella"></table>
     </body>
     <script src="script.js"></script>
