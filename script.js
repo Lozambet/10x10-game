@@ -79,7 +79,20 @@ reset_btn.addEventListener('click',()=>{
 
 hints_btn.addEventListener('click',()=>{
     let cells=[]
-    cells.push(document.querySelector(`[index="17"]`))
+    let indexs=[]
+    const offsets=[[-2,+2],[-1,+1]]
+    for (const el0 of offsets)
+        for (const el1 of el0){
+            for (const el2 of el0){
+                indexs.push([active.row+el1, active.row+el2])
+            }
+        }
+    for (const i of indexs){
+        const cella = document.querySelector(`[row=${i[0]}][column=${i[1]}]`)
+        cells.push(cella)
+    }
+    console.log(cells)
+        // cells.push(document.querySelector(`[index="17"]`))
     cells.forEach((cell)=>{
         cell.classList.add('hinted')
         setTimeout(()=>{
