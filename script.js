@@ -1,5 +1,7 @@
 const tabella = document.getElementById('tabella')
 const table_dim = document.getElementById('table-dim')
+const bk_btn = document.querySelector('[action="back"]')
+const reset_btn = document.querySelector('[action="reset"]')
 
 function crea_griglia(dimensions){
     for (let j=0; j<dimensions; j++){
@@ -44,3 +46,14 @@ tds.forEach((cell)=>cell.addEventListener('click', ()=>{
         use_cell(cell.getAttribute('index'))
     }
     }))
+
+bk_btn.addEventListener('click',()=>{
+    const cell = document.querySelector(`[index='${history.at(-1)}']`)
+    cell.textContent=''
+    history.pop()
+})
+
+reset_btn.addEventListener('click',()=>{
+    history=[]
+    tds.forEach((x)=>x.textContent='')
+})

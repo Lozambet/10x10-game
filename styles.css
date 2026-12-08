@@ -18,5 +18,6 @@ td{
 }
 .hover{
     background-color: aqua;
+    cursor: pointer;
     transition: .3s ease-out ;
 }
