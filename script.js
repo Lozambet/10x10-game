@@ -22,13 +22,25 @@ function crea_griglia(dimensions){
 // })
 
 let active = 0
+let history=[]
 
-
+function use_cell(index){
+    const cell = document.querySelector(`[index='${index}']`)
+    cell.textContent=`${history.length+1}`
+    history.push(index)
+} 
 
 const tds = crea_griglia(table_dim.value)
 tds.forEach((cell)=>cell.addEventListener('mouseover', ()=>{
+    if (cell.textContent === ''){
         cell.classList.add('hover')
+    }
     }))
 tds.forEach((cell)=>cell.addEventListener('mouseout', ()=>{
         cell.classList.remove('hover')
+    }))
+tds.forEach((cell)=>cell.addEventListener('click', ()=>{
+    if (cell.textContent === ''){
+        use_cell(cell.getAttribute('index'))
+    }
     }))
