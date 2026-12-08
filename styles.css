@@ -1,6 +1,18 @@
 :root{
-    --bg-color: #1E1E1E
+    --bg-color: #1E1E1E;
+    --fg-color: white;
+    --cell-dimensions: 50px
 }
 body{
     background-color: var(--bg-color);
+}
+table{
+    border-collapse: collapse;
+}
+td{
+    border: 1px solid var(--fg-color);
+    color: var(--fg-color);
+    text-align: center;
+    width: var(--cell-dimensions);
+    height: var(--cell-dimensions);
 }
