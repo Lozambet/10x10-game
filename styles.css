@@ -1,0 +1,6 @@
+:root{
+    --bg-color: #1E1E1E
+}
+body{
+    background-color: var(--bg-color);
+}
