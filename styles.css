@@ -16,3 +16,7 @@ td{
     width: var(--cell-dimensions);
     height: var(--cell-dimensions);
 }
+.hover{
+    background-color: aqua;
+    transition: .3s ease-out ;
+}
