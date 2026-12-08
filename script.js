@@ -1,6 +1,7 @@
 const tabella = document.getElementById('tabella')
 const bk_btn = document.querySelector('[action="back"]')
 const reset_btn = document.querySelector('[action="reset"]')
+const hints_btn = document.querySelector('[action="hints"]')
 
 const dims=10
 
@@ -74,4 +75,15 @@ reset_btn.addEventListener('click',()=>{
     active.row=''
     active.column=''
     use_cell(0)
+})
+
+hints_btn.addEventListener('click',()=>{
+    let cells=[]
+    cells.push(document.querySelector(`[index="17"]`))
+    cells.forEach((cell)=>{
+        cell.classList.add('hinted')
+        setTimeout(()=>{
+            cell.classList.remove('hinted')
+        }, 800)
+    })
 })

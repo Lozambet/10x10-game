@@ -20,9 +20,13 @@ td{
     min-width: var(--cell-dimensions);
     min-height: var(--cell-dimensions);
     font-size: calc(0.4 * var(--cell-dimensions));
+    transition: .3s ease;
 }
 .hover{
     background-color: aqua;
     cursor: pointer;
-    transition: .3s ease-out ;
+    transition: 1s ease ;
+}
+.hinted{
+    background-color: red;
 }
