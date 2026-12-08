@@ -32,6 +32,14 @@ function crea_griglia(dimensions){
     return document.querySelectorAll('td')
 }
 
+// non worka
+function upgrade_active_ui(index){
+    const tds = document.querySelectorAll('td')
+    tds.forEach((cell)=>cell.classList.remove('active'))
+    const cell = document.querySelector(`[index=${index}]`)
+    cell.classList.add('active')
+}
+
 function use_cell(index){
     const cell = document.querySelector(`[index='${index}']`)
     cell.textContent=`${history.length+1}`
@@ -57,6 +65,7 @@ tds.forEach((cell)=>cell.addEventListener('mouseover', ()=>{
         cell.classList.add('hover')
         cell.addEventListener('click', ()=>{
             if (cell.textContent === ''){
+                // upgrade_active_ui('14')
                 use_cell(cell.getAttribute('index'))
             }
         })

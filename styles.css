@@ -61,10 +61,14 @@ html[theme='dark'] #top-bar.pseudo_button[action]{
     align-items: center;
     border-radius: 10px;
     justify-content: space-between;
-    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.178);
+    box-shadow: inset 0px 5px 20px rgba(255, 255, 255, 0.178);
     margin-bottom: 10px;
     padding: 0px 15px;
 }
 .active{
     background-color: aqua;
+}
+#buttons{
+    display: flex;
+    gap: 5px;
 }
