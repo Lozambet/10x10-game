@@ -1,8 +1,15 @@
 :root{
-    --bg-color: #1E1E1E;
-    --fg-color: white;
     --cell-dimensions: 40px;
-    --font: 'Quicksand', sans-serif
+    --font: 'Quicksand', sans-serif;
+    --hover-color: #8585858a;
+}
+html[theme='dark']{
+    --fg-color: white;
+    --bg-color: #1E1E1E;
+}
+html[theme='light']{
+    --bg-color: white;
+    --fg-color: #1E1E1E;
 }
 body{
     background-color: var(--bg-color);
@@ -23,10 +30,19 @@ td{
     transition: .3s ease;
 }
 .hover{
-    background-color: aqua;
+    background-color: var(--hover-color);
     cursor: pointer;
-    transition: 1s ease ;
+    transition: .3s ease ;
 }
 .hinted{
     background-color: red;
+}
+#theme_switch{
+    padding: 5px;
+    border-radius: 5px;
+}
+#theme_switch:hover{
+    background-color: var(--hover-color);
+    cursor: pointer;
+    transition: .3s ease
 }

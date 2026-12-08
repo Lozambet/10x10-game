@@ -1,4 +1,6 @@
 const tabella = document.getElementById('tabella')
+const theme_switch = document.getElementById("theme_switch")
+const html = document.documentElement
 const bk_btn = document.querySelector('[action="back"]')
 const reset_btn = document.querySelector('[action="reset"]')
 const hints_btn = document.querySelector('[action="hints"]')
@@ -32,7 +34,6 @@ function use_cell(index){
     history.push(index)
     active.row=Number(cell.getAttribute('row'))
     active.column=Number(cell.getAttribute('column'))
-    console.log(active)
 } 
 
 const tds = crea_griglia(dims)
@@ -77,6 +78,13 @@ reset_btn.addEventListener('click',()=>{
     use_cell(0)
 })
 
+theme_switch.addEventListener('click', ()=> {
+    html.setAttribute('theme', html.getAttribute('theme')==='light' ? 'dark':'light')
+    theme_switch.setAttribute('src', html.getAttribute('theme')==='light' ? '../static/sun.svg':'../static/moon.svg')
+})
+
+
+// not working
 hints_btn.addEventListener('click',()=>{
     let cells=[]
     let indexs=[]
@@ -87,9 +95,12 @@ hints_btn.addEventListener('click',()=>{
                 indexs.push([active.row+el1, active.row+el2])
             }
         }
+    console.log(typeof active.row, typeof active.column);
     for (const i of indexs){
         const cella = document.querySelector(`[row=${i[0]}][column=${i[1]}]`)
-        cells.push(cella)
+        if (cella){
+            cells.push(cella)
+        }
     }
     console.log(cells)
         // cells.push(document.querySelector(`[index="17"]`))
