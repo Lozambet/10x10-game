@@ -28,7 +28,7 @@ function crea_griglia(dimensions){
             }
         tabella.appendChild(line)
     }
-    document.getElementById('top-bar').style.width=`${tabella.offsetWidth}px`
+    document.getElementById('top-bar').style.width=`${tabella.offsetWidth-30}px`
     return document.querySelectorAll('td')
 }
 
@@ -74,6 +74,7 @@ bk_btn.addEventListener('click',()=>{
         history.pop()
         active.column=history.at(-1)%dims
         active.row=Math.floor(history.at(-1)/dims)
+        progress.textContent=Number(progress.textContent)-1
     }
 })
 
@@ -82,6 +83,7 @@ reset_btn.addEventListener('click',()=>{
     tds.forEach((x)=>x.textContent='')
     active.row=''
     active.column=''
+    progress.textContent=0
     use_cell(0)
 })
 
@@ -89,6 +91,9 @@ theme_switch.addEventListener('click', ()=> {
     html.setAttribute('theme', html.getAttribute('theme')==='light' ? 'dark':'light')
     theme_switch.setAttribute('src', html.getAttribute('theme')==='light' ? '../static/sun.svg':'../static/moon.svg')
 })
+
+
+
 
 
 // not working
