@@ -40,7 +40,9 @@ td{
 .pseudo_button{
     padding: 5px;
     border-radius: 5px;
-    color: var(--fg-color);
+}
+html[theme='dark'] .pseudo_button[action]{
+    filter: invert(1);
 }
 .pseudo_button:hover{
     background-color: var(--hover-color);

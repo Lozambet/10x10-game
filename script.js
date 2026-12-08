@@ -7,6 +7,9 @@ const hints_btn = document.querySelector('[action="hints"]')
 
 const dims=10
 
+lucide.createIcons()
+
+
 let history=[]
 let active = {
     row: null,
