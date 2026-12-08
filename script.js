@@ -2,8 +2,13 @@ const tabella = document.getElementById('tabella')
 const bk_btn = document.querySelector('[action="back"]')
 const reset_btn = document.querySelector('[action="reset"]')
 
-let active = 0
+const dims=10
+
 let history=[]
+let active = {
+    row: null,
+    column: null
+}
 
 function crea_griglia(dimensions){
     for (let j=0; j<dimensions; j++){
@@ -24,30 +29,49 @@ function use_cell(index){
     const cell = document.querySelector(`[index='${index}']`)
     cell.textContent=`${history.length+1}`
     history.push(index)
+    active.row=Number(cell.getAttribute('row'))
+    active.column=Number(cell.getAttribute('column'))
+    console.log(active)
 } 
 
-const tds = crea_griglia(8)
+const tds = crea_griglia(dims)
+
+use_cell(0)
+
 tds.forEach((cell)=>cell.addEventListener('mouseover', ()=>{
-    if (cell.textContent === ''){
+    const row = Number(cell.getAttribute('row'))
+    const column = Number(cell.getAttribute('column'))
+    if (
+        (column === active.column && Math.abs(row-active.row)===3 ||
+        row === active.row && Math.abs(column-active.column)===3 ||
+        Math.abs(row-active.row)===2 && Math.abs(column-active.column)===2)
+        && cell.textContent === ''
+    ){
         cell.classList.add('hover')
+        cell.addEventListener('click', ()=>{
+            if (cell.textContent === ''){
+                use_cell(cell.getAttribute('index'))
+            }
+        })
     }
-    }))
+}))
+                
 tds.forEach((cell)=>cell.addEventListener('mouseout', ()=>{
         cell.classList.remove('hover')
-    }))
-tds.forEach((cell)=>cell.addEventListener('click', ()=>{
-    if (cell.textContent === ''){
-        use_cell(cell.getAttribute('index'))
-    }
     }))
 
 bk_btn.addEventListener('click',()=>{
     const cell = document.querySelector(`[index='${history.at(-1)}']`)
     cell.textContent=''
     history.pop()
+    active.column=history.at(-1)%dims
+    active.row=Math.floor(history.at(-1)/dims)
 })
 
 reset_btn.addEventListener('click',()=>{
     history=[]
     tds.forEach((x)=>x.textContent='')
+    active.row=''
+    active.column=''
+    use_cell(0)
 })
