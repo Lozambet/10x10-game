@@ -1,7 +1,9 @@
 const tabella = document.getElementById('tabella')
-const table_dim = document.getElementById('table-dim')
 const bk_btn = document.querySelector('[action="back"]')
 const reset_btn = document.querySelector('[action="reset"]')
+
+let active = 0
+let history=[]
 
 function crea_griglia(dimensions){
     for (let j=0; j<dimensions; j++){
@@ -18,21 +20,13 @@ function crea_griglia(dimensions){
     return document.querySelectorAll('td')
 }
 
-// table_dim.addEventListener('input', ()=>{
-//     tabella.replaceChildren()
-//     const tds = crea_griglia(table_dim.value)
-// })
-
-let active = 0
-let history=[]
-
 function use_cell(index){
     const cell = document.querySelector(`[index='${index}']`)
     cell.textContent=`${history.length+1}`
     history.push(index)
 } 
 
-const tds = crea_griglia(table_dim.value)
+const tds = crea_griglia(8)
 tds.forEach((cell)=>cell.addEventListener('mouseover', ()=>{
     if (cell.textContent === ''){
         cell.classList.add('hover')

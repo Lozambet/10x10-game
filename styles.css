@@ -1,10 +1,12 @@
 :root{
     --bg-color: #1E1E1E;
     --fg-color: white;
-    --cell-dimensions: 50px
+    --cell-dimensions: 50px;
+    --font: 'Quicksand', sans-serif
 }
 body{
     background-color: var(--bg-color);
+    font-family: var(--font);
 }
 table{
     border-collapse: collapse;
@@ -15,6 +17,7 @@ td{
     text-align: center;
     width: var(--cell-dimensions);
     height: var(--cell-dimensions);
+    font-size: calc(0.4 * var(--cell-dimensions));
 }
 .hover{
     background-color: aqua;
