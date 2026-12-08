@@ -64,10 +64,12 @@ tds.forEach((cell)=>cell.addEventListener('mouseout', ()=>{
 
 bk_btn.addEventListener('click',()=>{
     const cell = document.querySelector(`[index='${history.at(-1)}']`)
-    cell.textContent=''
-    history.pop()
-    active.column=history.at(-1)%dims
-    active.row=Math.floor(history.at(-1)/dims)
+    if (history.length>1){
+        cell.textContent=''
+        history.pop()
+        active.column=history.at(-1)%dims
+        active.row=Math.floor(history.at(-1)/dims)
+    }
 })
 
 reset_btn.addEventListener('click',()=>{
