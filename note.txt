@@ -1,0 +1,6 @@
+fra ti scrivo le robe che ho notato da migliorare al fly ora che lho provato
+
+-l1 non deve essere sempre in quella casella in alto a sinistra, (idem quando fai il tasto "da capo con la freccia")
+-se perdi pk non puoi più fare movimenti il sistema ti deve avvisare,
+-sarebbe figo consigliare  le caselle disponibili con un flag tipo un cerchio grigino come negli scacchi
+-aura che metti la percentuale di quanto è risolto, però ha più senso scrivere tipo quante caselle mancanti ahaha,
