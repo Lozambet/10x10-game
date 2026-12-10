@@ -53,7 +53,7 @@ html[theme='dark'] #top-bar.pseudo_button[action]{
 .pseudo_button:hover{
     background-color: var(--hover-color);
     cursor: pointer;
-    transition: .3s ease
+    transition: .3s ease;
 }
 #top-bar{
     display: flex;

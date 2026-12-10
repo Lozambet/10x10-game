@@ -3,5 +3,5 @@ fra ti scrivo le robe che ho notato da migliorare al fly ora che lho provato
 -se perdi pk non puoi più fare movimenti il sistema ti deve avvisare,
 -sarebbe figo consigliare  le caselle disponibili con un flag tipo un cerchio grigino come negli scacchi
 -aura che metti la percentuale di quanto è risolto, però ha più senso scrivere tipo quante caselle mancanti ahaha,
-
+-wallai zebby
 #whalla
