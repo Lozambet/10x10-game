@@ -36,7 +36,7 @@ function crea_griglia(dimensions){
 function upgrade_active_ui(index){
     const tds = document.querySelectorAll('td')
     tds.forEach((cell)=>cell.classList.remove('active'))
-    const cell = document.querySelector(`[index=${index}]`)
+    const cell = document.querySelector( `[index=${index}]`)
     cell.classList.add('active')
 }
 
